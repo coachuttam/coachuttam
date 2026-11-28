@@ -2,46 +2,71 @@
 
 ## Uttam Kumar
 
-I build AI systems that produce work a professional can check: fine-tuned small models, document
-pipelines and agents, with the reasoning and the evidence visible rather than hidden.
+AI Engineer building explainable AI for banking and financial crime. I fine-tune small language
+models, combine them with classical machine learning and graph neural networks, and design the
+system so an analyst can check every claim against its evidence before anything is approved.
 Bengaluru, India.
 
-**[Resume](https://github.com/coachuttam/coachuttam/blob/main/Uttam-Kumar-AI-Engineer.pdf)** · [LinkedIn](https://www.linkedin.com/in/uttamkumar-datascientist) · [Hugging Face](https://huggingface.co/coachuttam) · uttamott@gmail.com
+**[Resume (PDF)](Uttam-Kumar-AI-Engineer.pdf)** · [LinkedIn](https://www.linkedin.com/in/uttamkumar-datascientist) · [Hugging Face](https://huggingface.co/coachuttam) · uttamott@gmail.com
 
 ---
 
-### Selected work
+### Flagship: Explainable AML Triage Pipeline
 
-**[AML IBM benchmark](https://github.com/coachuttam/aml-ibm-experiment)**
-LightGBM ranking plus an investigation workflow, tested on IBM's public 5-million-transaction AML
-dataset. Matches the rules' recall with 715 alerts instead of 167,778. Time-split, leakage-tested,
-with an honest ablation of where the model leans on the data. 229 tests.
+**[aml-pipeline](https://github.com/coachuttam/aml-pipeline)**: an end-to-end anti-money-laundering
+alert workflow that brings my four AML projects together:
+
+```
+LightGBM risk score + SHAP reasons → evidence from the transaction graph
+→ fine-tuned Qwen2.5-7B case note → automated fact check → GNN second opinion
+→ analyst approval → goAML-style STR draft → append-only audit log
+```
+
+- Qwen2.5-7B fine-tuned with QLoRA, distilled from a gpt-4.1-mini teacher, then quantised to a
+  4.7 GB GGUF that runs **fully offline** with Ollama, so case data stays on the machine.
+- Evaluated **once** on 200 held-out IBM AMLworld alerts against a prompted gpt-4.1-mini baseline:
+  typology correct 18/37 vs 12/37 (small sample; confidence intervals overlap), "unclear" on
+  136/147 false alarms vs 0/147, and 0.9 vs 2.7 invented facts per 1,000 checked claims.
+- Every transaction ID, account, amount and date in a note is verified against its source evidence.
+  242 automated tests.
+
+---
+
+### The AML projects behind it
+
+**[AML IBM benchmark](https://github.com/coachuttam/aml-ibm-experiment)**: machine learning vs rules
+LightGBM against five transaction-monitoring rules on IBM's public 5-million-transaction dataset.
+Matches the rules' recall with **715 alerts instead of 167,778**. Time-split and leakage-tested. 229 tests.
 [Plain-English explainer](https://github.com/coachuttam/aml-ibm-experiment/blob/main/docs/EXPLAINED.md)
 
-**[AML Alert Investigator](https://github.com/coachuttam/aml-alert-investigator)**
-Qwen2.5-1.5B fine-tuned with QLoRA to draft anti-money-laundering investigations. Python computes
-every number, the model labels and explains, each claim links to the transactions behind it, and an
-analyst approves or overrides. Scored against a rules baseline on a held-out set run once, including
-where the rules won. 143 tests.
+**[GNN transfer learning](https://github.com/coachuttam/aml-gnn-transfer)**: AML with few labels
+Graph neural networks pre-trained on one IBM AMLworld bank dataset and fine-tuned on another.
+With only 10% of labels, F1 rose from 0.171 to 0.298 and precision@100 from 0.44 to 0.92.
+
+**[AML Alert Investigator](https://github.com/coachuttam/aml-alert-investigator)**: small model, strict guardrails
+Qwen2.5-1.5B fine-tuned with QLoRA to draft alert investigations as strict JSON. Python computes
+every number, each claim links to its transactions, and an analyst approves or overrides.
+Scored against tuned rules on a held-out set, including where the rules won. 143 tests.
 [Live demo](https://aml-alert-investigator.streamlit.app) ·
 [Model](https://huggingface.co/coachuttam/aml-alert-investigator-qwen2.5-1.5b-qlora)
 
-**[credit-intel](https://github.com/coachuttam/credit-intel)**
-AI-assisted draft credit memos from annual-report PDFs. Human-verified, not an automated credit decision.
+---
 
-**[market-research-agent](https://github.com/coachuttam/market-research-agent)**
-An agent that researches a company from live web sources and produces a branded Word report with charts.
+### Other work
 
-**[Brain tumour segmentation](https://github.com/coachuttam/Brain-Tumor-detection)**
-MSc thesis: U-Net segmentation on BraTS, distilled into a smaller model for faster inference.
+- **[credit-intel](https://github.com/coachuttam/credit-intel)**: draft credit memos from
+  annual-report PDFs; a human verifies every draft.
+- **[market-research-agent](https://github.com/coachuttam/market-research-agent)**: researches a
+  company from live web sources and produces a Word report with charts.
+- **[Brain tumour segmentation](https://github.com/coachuttam/Brain-Tumor-detection)**: MSc thesis,
+  U-Net on BraTS distilled into a smaller model for faster inference.
 
 ---
 
 ### Background
 
 - MSc Data Science, Liverpool John Moores University
-- Nine years in the Indian Army Medical Corps; MSc Sports Science, University of Limerick
-- Peer-reviewed publication in the International Journal of Sports Medicine
-- Built and ran a coaching business, so I ship things people actually use
+- MSc Sports Science, University of Limerick; peer-reviewed publication in the International Journal of Sports Medicine
+- Nine years in the Indian Army Medical Corps
 
-Python · PyTorch · transformers · PEFT/LoRA · LightGBM · pandas · scikit-learn · Streamlit · FastAPI · SQL
+<sub>The AML repositories are public for viewing and evaluation only; all rights reserved.</sub>
