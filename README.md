@@ -7,7 +7,7 @@ models, combine them with classical machine learning and graph neural networks, 
 system so an analyst can check every claim against its evidence before anything is approved.
 Bengaluru, India.
 
-**[Resume (PDF)](Uttam-Kumar-AI-Engineer.pdf)** · [LinkedIn](https://www.linkedin.com/in/uttamkumar-datascientist) · [Hugging Face](https://huggingface.co/coachuttam) · uttamott@gmail.com
+**[Resume (PDF)](Uttam_Kumar_AI_Engineer_Resume.pdf)** · [LinkedIn](https://www.linkedin.com/in/uttamkumar-datascientist) · [Hugging Face](https://huggingface.co/coachuttam) · uttamott@gmail.com
 
 ---
 
